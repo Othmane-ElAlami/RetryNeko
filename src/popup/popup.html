@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetryNeko</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="icon" aria-label="RetryNeko Logo"></div>
+        <h1>RetryNeko</h1>
+      </div>
+      <label class="toggle master-toggle">
+        <input type="checkbox" id="enabled" aria-label="Enable RetryNeko">
+        <span class="slider"></span>
+      </label>
+    </header>
+    
+    <div class="settings-group">
+      <div class="setting-row">
+        <label for="maxRetries">Maximum retries</label>
+        <input type="number" id="maxRetries" min="1" max="20" value="5">
+      </div>
+      <div class="setting-row">
+        <label for="retryDelay">Retry delay (ms)</label>
+        <input type="number" id="retryDelay" min="500" max="30000" step="100" value="2000">
+      </div>
+      <div class="setting-row">
+        <span>Show notifications</span>
+        <label class="toggle">
+          <input type="checkbox" id="showNotifications" aria-label="Show notifications">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="setting-row">
+        <span>ChatGPT</span>
+        <label class="toggle">
+          <input type="checkbox" id="enableChatGPT" aria-label="Enable ChatGPT retries">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span>Gemini</span>
+        <label class="toggle">
+          <input type="checkbox" id="enableGemini" aria-label="Enable Gemini retries">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <span>Edit fallback</span>
+        <label class="toggle">
+          <input type="checkbox" id="editFallback" aria-label="Enable edit fallback">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="status-panel">
+      <div class="status-row">
+        <span>Attempts</span>
+        <span id="attemptCount">0 / 5</span>
+      </div>
+      <div class="status-row">
+        <span>Status</span>
+        <span id="statusText" aria-live="polite">Unknown</span>
+      </div>
+      <div class="status-row stats-row" style="margin-top: 8px; font-size: 11px; color: var(--text-muted);">
+        <span>Total Redos Saved</span>
+        <span id="totalStats">0</span>
+      </div>
+      <button id="resetButton" class="btn">Reset State</button>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

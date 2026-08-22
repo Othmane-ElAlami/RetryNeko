@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ChatGPT Mock</title>
+</head>
+<body>
+  <main>
+    <div class="flex flex-col h-full">
+      <!-- Conversation root -->
+      <div class="react-scroll-to-bottom--css-xzz">
+        <div class="flex flex-col text-sm">
+          
+          <!-- User message -->
+          <div data-message-author-role="user" class="text-message">
+            Hello, generate a failure.
+          </div>
+
+          <!-- Assistant message (Successful) -->
+          <div data-message-author-role="assistant" class="text-message" data-testid="conversation-turn-3">
+            <div class="markdown prose w-full break-words">
+              <p>Sure, here is some text.</p>
+            </div>
+          </div>
+
+          <!-- User message -->
+          <div data-message-author-role="user" class="text-message">
+            Generate another failure.
+          </div>
+
+          <!-- Latest Assistant message (Failed) -->
+          <div data-message-author-role="assistant" class="text-message" data-testid="conversation-turn-5">
+            <div class="markdown prose w-full break-words">
+              <!-- No text, just an error state -->
+            </div>
+            
+            <div class="mt-1 flex gap-3 empty:hidden">
+              <div class="text-red-500">
+                There was an error generating a response
+              </div>
+              <button class="btn relative btn-neutral" aria-label="Regenerate response">
+                <div class="flex w-full gap-2 items-center justify-center">
+                  Regenerate
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

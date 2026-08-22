@@ -1,0 +1,31 @@
+{
+  "name": "retryneko",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build-icons.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "build:icons": "node build-icons.js",
+    "build:extension": "esbuild src/content/main.js --bundle --outfile=dist/content.js",
+    "build": "npm run build:icons && npm run build:extension",
+    "preview:icons": "node generate-preview.js",
+    "audit:live": "node tests/run-e2e-full.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^30.0.1",
+    "puppeteer": "^25.8.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "sharp": "^0.35.3",
+    "sqlite3": "^6.0.1",
+    "vitest": "^4.1.10"
+  }
+}
