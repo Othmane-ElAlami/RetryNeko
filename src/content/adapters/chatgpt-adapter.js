@@ -10,7 +10,10 @@ const FAILURE_SIGNATURES = [
   'something went wrong',
   'network error',
   'there was an error generating',
-  'failed to generate'
+  'failed to generate',
+  "this content can't be shown",
+  'this content can’t be shown',
+  'this content cannot be shown'
 ];
 
 export class ChatGPTAdapter extends BaseAdapter {

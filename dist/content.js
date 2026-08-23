@@ -57,7 +57,10 @@
     "something went wrong",
     "network error",
     "there was an error generating",
-    "failed to generate"
+    "failed to generate",
+    "this content can't be shown",
+    "this content can\u2019t be shown",
+    "this content cannot be shown"
   ];
   var ChatGPTAdapter = class extends BaseAdapter {
     constructor() {

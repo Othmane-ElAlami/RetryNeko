@@ -66,6 +66,31 @@ describe('ChatGPTAdapter', () => {
     expect(action.node.id).toBe('turn');
   });
 
+  it('recognizes a detached content-block notice and targets the latest unattached user turn', () => {
+    document.body.innerHTML = `
+      <section data-testid="conversation-turn-1">
+        <div data-message-author-role="user"><button aria-label="Walkthrough.md">Walkthrough.md</button></div>
+      </section>
+      <section data-testid="conversation-turn-2"><div data-message-author-role="assistant">Earlier answer</div></section>
+      <section data-testid="conversation-turn-3" id="latest-user-turn">
+        <div data-message-author-role="user">Hello ChatGPT</div>
+        <button aria-label="Edit message">Edit</button>
+      </section>
+      <section data-testid="conversation-turn-4"><div data-message-author-role="assistant"></div></section>
+      <div data-message-author-role="assistant" data-message-id="content-block">
+        This content can’t be shown
+        <span>Additional access information</span>
+      </div>`;
+
+    const response = adapter.getLatestAssistantResponse();
+    const action = adapter.getRetryAction(response, { editFallback: true });
+
+    expect(adapter.detectFailure(response)).toBe(true);
+    expect(action?.type).toBe('edit-resubmit');
+    expect(action?.node.id).toBe('latest-user-turn');
+    expect(action?.captureEditorText).toBe(true);
+  });
+
   it('defers multiline Unicode, emoji, quotes, and Markdown capture to the source editor', () => {
     const original = 'line one\n"quotes" – العربية 😺\n```js\nconst x = 1;\n```';
     const user = document.createElement('div');
